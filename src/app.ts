@@ -1,6 +1,6 @@
    // import express ,{express,NextFunction} from 'express'
    import express, { type Request, type Response, type NextFunction } from 'express';
-
+import {errorhandler} from './middlewares/errorhandler.js'
 import{userrouter} from './routers/user.router.js'
 const app = express();
 function logrequest(req:Request,res:Response,next:NextFunction){
@@ -15,7 +15,10 @@ app.get('/health', logrequest,(_req,res)=> {
         timestamp: new Date().toISOString()
     })
 });
-app.use('/users',userrouter);
+app.use('/api/users',userrouter);
+
+
+app.use(errorhandler);
 export{
     app
 };
