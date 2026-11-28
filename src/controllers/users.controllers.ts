@@ -9,3 +9,7 @@ res.json(response);
     const response = await findbyidservice(Number(id));
     res.json(response);
  }
+ export async function createuser(req: Request, res: Response) {
+   console.log(req.body);
+  res.json({});
+}

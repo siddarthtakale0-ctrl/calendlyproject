@@ -1,7 +1,15 @@
-import express from 'express'
+   // import express ,{express,NextFunction} from 'express'
+   import express, { type Request, type Response, type NextFunction } from 'express';
+
 import{userrouter} from './routers/user.router.js'
 const app = express();
-app.get('/health', (_req,res)=> {
+function logrequest(req:Request,res:Response,next:NextFunction){
+    console.log(req.url);
+    next();
+}
+app.use(express.json());
+app.use(express.text());
+app.get('/health', logrequest,(_req,res)=> {
     res.json({
         status:'ok!',
         timestamp: new Date().toISOString()
