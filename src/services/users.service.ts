@@ -1,4 +1,5 @@
 import {getall,getbyid} from "../repositories/user.repository.js"
+import { notFound } from "../utils/apierror.js";
 
 
 
@@ -10,7 +11,7 @@ export async function findallusers() {
  export async function findbyidservice(id:number){
     const user = await getbyid(id);
     if(!user){
-        throw new Error("user not found");
+        throw notFound("user not found");
     }
     return user;
  }
